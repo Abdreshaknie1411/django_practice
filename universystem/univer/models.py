@@ -182,8 +182,6 @@ class Post(models.Model):
     author_type = models.CharField(max_length=155,choices = AUTHOR_CHOICES)
     
    
-     
-   
     def __str__(self):
         return self.title
             
