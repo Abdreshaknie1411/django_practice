@@ -1,8 +1,10 @@
+from audioop import reverse
 from django.db import models
 from django.core.exceptions import ValidationError
 
 # Create your models here.
 class Dean(models.Model):
+    id = models.IntegerField(primary_key=True)
     name = models.CharField( max_length=50)
     education = models.CharField( max_length=50)
     is_teacher = models.BooleanField(default=False)
@@ -54,7 +56,7 @@ class Lessons(models.Model):
     title = models.CharField(max_length=50)
     description = models.TextField()
     faculty = models.ForeignKey(Faculty,related_name="facultyLess", on_delete=models.CASCADE)
-    teacher = models.ForeignKey(Teacher,related_name="lessons",on_delete=models.CASCADE)
+    
     
 
     class Meta:
@@ -147,7 +149,7 @@ class Practice(models.Model):
     teacher = models.ForeignKey(Teacher, related_name="practice", on_delete=models.CASCADE)
     time = models.CharField( max_length=50,choices=TIME_CHOICES)
     room = models.IntegerField()
-    students = models.ManyToManyField(Student, related_name = 'students')
+    students = models.ManyToManyField(Student, related_name = 'studentes')
     day = models.CharField(max_length = 3, choices = DAY_CHOICES)
     
 
@@ -163,7 +165,7 @@ class Practice(models.Model):
         if Lectures.objects.filter(time=self.time ,day = self.day).exists():
             raise ValidationError("TIME ERROR")
         if Lectures.objects.filter(room=self.room).exists():
-            raise VAlidationError("Romm number error")
+            raise ValidationError("Romm number error")
     def __str__(self):
         return self.lesson_name.title
 
@@ -179,10 +181,6 @@ class Post(models.Model):
     
     author_type = models.CharField(max_length=155,choices = AUTHOR_CHOICES)
     
-    teacher_post = models.ForeignKey(Teacher,on_delete=models.CASCADE,null=True,blank=True,related_name='posts')
-    dean_post = models.ForeignKey(Dean,on_delete=models.CASCADE,null=True,blank=True,related_name='dean_posts')
-   
-     
    
     def __str__(self):
         return self.title
@@ -191,7 +189,7 @@ class Post(models.Model):
 class Schedule(models.Model):
    
     practice = models.ManyToManyField(Practice,related_name = "schulde")
-    lecture = models.ManyToManyField(Lectures,related_name =  "schulde")
+    lecture = models.ManyToManyField(Lectures,related_name =  "schulde1")
     
     
     
